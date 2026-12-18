@@ -8,7 +8,7 @@ export const siteConfig = {
 
 export const navLinks = [
   'About', 'Platform', 'Pulse Run', 'Podcast', 'Training', 'Careers', 'Founders', 'Youth', 'Contact',
-].map((label) => ({ label, href: `/${label.toLowerCase().replace(' ', '-')}` }));
+].map((label) => ({ label, href: `/${label.toLowerCase().replace(/\s+/g, '-')}` }));
 
 // Footer link map, grouped by pillar type. Also the route list for sitemap.xml (seo/sitemap.ts).
 export const footerLinkGroups = [
