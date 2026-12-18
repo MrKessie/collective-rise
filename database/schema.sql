@@ -69,6 +69,18 @@ alter table podcast_episodes enable row level security;
 alter table founders enable row level security;
 alter table newsletter_subscribers enable row level security;
 
+-- ---------------------------------------------------------------------------
+-- Table privileges
+-- ---------------------------------------------------------------------------
+-- Newer Supabase projects don't expose new tables to the API automatically.
+-- These grants let the API reach the tables at all; the RLS policies below
+-- still decide which rows each visitor can actually read or change.
+-- `admins` is deliberately not granted to anyone.
+grant select on events, podcast_episodes, founders to anon, authenticated;
+grant insert, update, delete on events, podcast_episodes, founders to authenticated;
+grant insert on newsletter_subscribers to anon, authenticated;
+grant select, update, delete on newsletter_subscribers to authenticated;
+
 -- Public site content: anyone can read, only admins can write.
 drop policy if exists "public read" on events;
 create policy "public read" on events for select using (true);
