@@ -9,7 +9,7 @@ public pillar its own page, and includes an admin area for the team to manage
 events, podcast episodes, Founders' Showcase entries and the newsletter list.
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript ·
-Supabase (auth, Postgres, storage)
+Supabase (auth, Postgres)
 
 ---
 
@@ -59,6 +59,7 @@ The site runs at <http://localhost:3000>.
    - `events`, `podcast_episodes`, `founders`, `newsletter_subscribers`
    - `admins`, the list of users allowed into `/admin`
    - an `is_admin()` function
+   - the table privileges the API needs (newer projects don't grant them automatically)
    - row-level security on every table (see [Access rules](#access-rules))
 2. Create your user under **Authentication → Users**.
 3. Make that user an admin:
@@ -88,7 +89,7 @@ app/                    Routes (Next.js App Router)
   sitemap.ts            Generates /sitemap.xml
 auth/
   admin.ts              requireAdmin(): server-side admin check
-  auth.ts               signIn / signOut / getSession (browser)
+  auth.ts               signIn / signOut (browser)
 supabase/
   client.ts             Browser Supabase client
   server.ts             Server Supabase client (reads cookies)
@@ -96,17 +97,11 @@ proxy.ts                Refreshes the Supabase session on /admin requests
 database/schema.sql     Tables, admin list and row-level security
 data/pillars.ts         The 11 ecosystem pillars (single source of truth)
 metadata/site.config.ts Site name, description, URL, header and footer links
-components/             Header, PillarCard, IndexRail, admin sign-out button
+components/             Header, PillarCard, admin sign-out button
 footer/  mobile-nav/    Site footer and mobile menu
 seo/sitemap.ts          Builds sitemap entries from the footer links
-design-system/tokens.ts Colour, font and spacing tokens
-animations/reveal.ts    Scroll-reveal hook
-storage/storage.ts      Supabase Storage upload helpers
-lib/utils.ts            Small shared utilities
+public/                 Static files served from / (e.g. og-image.png)
 ```
-
-`IndexRail`, the scroll-reveal hook, the design tokens and the storage helpers
-are in place but not used by any page yet.
 
 ---
 

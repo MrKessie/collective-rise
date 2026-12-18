@@ -7,7 +7,3 @@ export async function signIn(email: string, password: string) {
 export async function signOut() {
   return getSupabase().auth.signOut();
 }
-
-export async function getSession() {
-  return getSupabase().auth.getSession();
-}
